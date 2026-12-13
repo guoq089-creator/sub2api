@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "version": "0.2.27-mochenke-r17-safe-release",
+  "image_id": "sha256:REPLACE_WITH_REAL_DIGEST",
+  "staging_passed": true,
+  "core_smoke_passed": true,
+  "homepage_rendered": true,
+  "login_page_rendered": true,
+  "model_plaza_loaded": true,
+  "payment_switch_unchanged": true,
+  "old_version_reads_migrated_db": true,
+  "rollback_image_started": true,
+  "tested_at": "2026-12-09T00:00:00+08:00",
+  "operator": "REPLACE_WITH_OPERATOR"
+}

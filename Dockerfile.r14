@@ -1,0 +1,3 @@
+FROM mochenke/sub2api:0.2.27-mochenke-r13-auto-model-pricing
+
+COPY --chown=sub2api:sub2api --chmod=0755 sub2api-r14 /app/sub2api

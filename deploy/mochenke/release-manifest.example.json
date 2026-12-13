@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "release_id": "r17-20261209-example",
+  "version": "0.2.27-mochenke-r17-safe-release",
+  "runtime_version": "0.2.27-mochenke-r14-model-allowlist",
+  "image": "mochenke/sub2api:0.2.27-mochenke-r17-safe-release",
+  "image_id": "sha256:REPLACE_WITH_REAL_DIGEST",
+  "previous_image": "mochenke/sub2api:0.2.27-mochenke-r16-home-compact",
+  "previous_version": "0.2.27-mochenke-r14-model-allowlist",
+  "database_backup_required": true,
+  "database_backup_sha256": "",
+  "migrations": [],
+  "staging": {
+    "evidence_sha256": "REPLACE_WITH_EVIDENCE_FILE_SHA256",
+    "database": "sub2api_staging",
+    "production_backup_restored": true
+  }
+}

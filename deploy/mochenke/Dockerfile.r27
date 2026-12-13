@@ -1,0 +1,8 @@
+FROM mochenke/sub2api:0.2.27-mochenke-r26-grok-single-icon
+
+COPY sub2api-v0.2.29-mochenke-linux-amd64 /app/sub2api.v029
+RUN chmod 0755 /app/sub2api.v029 \
+    && ln -sfn /app/sub2api.v029 /app/sub2api
+
+LABEL org.opencontainers.image.title="Mochenke Sub2API" \
+      org.opencontainers.image.version="0.2.29-mochenke-r27"

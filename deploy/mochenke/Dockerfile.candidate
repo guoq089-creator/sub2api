@@ -1,0 +1,50 @@
+# Build from the repository root:
+# docker build -f deploy/mochenke/Dockerfile.candidate \
+#   --build-arg BINARY=backend/sub2api-0.2.27-mochenke-r17-safe-release-linux-amd64 \
+#   -t mochenke/sub2api:0.2.27-mochenke-r17-safe-release .
+
+ARG ALPINE_IMAGE=alpine:3.21
+ARG POSTGRES_IMAGE=postgres:18-alpine
+ARG BINARY=backend/sub2api-0.2.27-mochenke-r17-safe-release-linux-amd64
+
+FROM ${POSTGRES_IMAGE} AS pg-client
+
+FROM ${ALPINE_IMAGE}
+ARG BINARY
+
+RUN apk add --no-cache \
+    ca-certificates \
+    tzdata \
+    su-exec \
+    libpq \
+    zstd-libs \
+    lz4-libs \
+    krb5-libs \
+    libldap \
+    libedit
+
+COPY --from=pg-client /usr/local/bin/pg_dump /usr/local/bin/pg_dump
+COPY --from=pg-client /usr/local/bin/psql /usr/local/bin/psql
+COPY --from=pg-client /usr/local/lib/libpq.so.5* /usr/local/lib/
+
+RUN addgroup -g 1000 sub2api && \
+    adduser -u 1000 -G sub2api -s /bin/sh -D sub2api && \
+    mkdir -p /app/data && \
+    chown sub2api:sub2api /app/data
+
+WORKDIR /app
+COPY --chown=sub2api:sub2api --chmod=0755 ${BINARY} /app/sub2api
+COPY --chown=sub2api:sub2api backend/resources /app/resources
+COPY --chown=root:root --chmod=0755 deploy/docker-entrypoint.sh /app/docker-entrypoint.sh
+
+ENV MOCHENKE_MANAGED_RELEASE=true \
+    MOCHENKE_IN_APP_UPDATE=false \
+    MOCHENKE_INSTANCE_ROLE=active \
+    MOCHENKE_BACKGROUND_WORKERS=true
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD wget -q -T 5 -O /dev/null http://localhost:${SERVER_PORT:-8080}/health || exit 1
+
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
+CMD ["/app/sub2api"]

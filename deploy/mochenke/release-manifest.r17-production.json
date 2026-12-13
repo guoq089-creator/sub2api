@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "release_id": "r17-20261209-production",
+  "version": "0.2.27-mochenke-r17-safe-release",
+  "runtime_version": "0.2.27-mochenke-r14-model-allowlist",
+  "image": "mochenke/sub2api:0.2.27-mochenke-r17-safe-release",
+  "image_id": "sha256:85438ec3d39085c3d4b3200c3d7d81797037bce529a3eb8014143c7a10a23c93",
+  "previous_image": "mochenke/sub2api:0.2.27-mochenke-r16-home-compact",
+  "previous_version": "0.2.27-mochenke-r14-model-allowlist",
+  "database_backup_required": true,
+  "database_backup_sha256": "166e229ed672d5dd584ca3197fc1ba7007b18be35f064d2e51dbbc5783f9612c",
+  "migrations": [],
+  "staging": {
+    "evidence_sha256": "55154b2ff74e798736cabd212dce8b911d2b2a05e3468ef559993d7521f92981",
+    "database": "isolated-local-staging-production-snapshot",
+    "production_backup_restored": true
+  }
+}

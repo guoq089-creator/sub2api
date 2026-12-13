@@ -1,0 +1,18 @@
+[Unit]
+Description=Mochenke availability and security monitor
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/mochenke/alerts.env
+ExecStart=/usr/bin/python3 /opt/mochenke-release/health_monitor.py --base-url https://mochenke.cc --local --email-alert --min-disk-mib 256 --max-backup-age-hours 30 --state-file /var/lib/mochenke-monitor/state.json --delivery-log /var/log/mochenke-monitor/delivery.jsonl
+User=root
+Group=root
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+StateDirectory=mochenke-monitor
+LogsDirectory=mochenke-monitor

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>API 文档 - mochenke.cc</title>
+  <meta name="description" content="mochenke.cc OpenAI 兼容 API 接入文档">
+  <style>
+    :root{--bg:#07111f;--panel:#0d1c31;--line:#1d3858;--text:#eef6ff;--muted:#9db0c8;--accent:#48d6b0;--blue:#67a7ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0,rgba(72,214,176,.12),transparent 28%),var(--bg);color:var(--text);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+    a{color:#9fc6ff}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid rgba(255,255,255,.08);background:rgba(7,17,31,.8);backdrop-filter:blur(14px);position:sticky;top:0;z-index:2}.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-weight:700;font-size:19px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#05121c;font-weight:900}.navlinks{display:flex;gap:20px;font-size:14px}.navlinks a{text-decoration:none}.hero{padding:64px 0 34px}.kicker{color:#9af3dd;font-size:13px;letter-spacing:.04em}.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.05em;margin:16px 0}.hero p{max-width:720px;color:var(--muted);font-size:17px}.layout{display:grid;grid-template-columns:230px 1fr;gap:36px;padding:34px 0 80px}.toc{position:sticky;top:98px;align-self:start;border:1px solid var(--line);background:rgba(13,28,49,.75);border-radius:14px;padding:18px}.toc strong{display:block;margin-bottom:10px}.toc a{display:block;color:var(--muted);text-decoration:none;padding:5px 0;font-size:14px}.toc a:hover{color:white}.content section{border:1px solid var(--line);background:rgba(13,28,49,.82);border-radius:16px;padding:24px;margin-bottom:18px}.content h2{margin:0 0 10px;font-size:25px;letter-spacing:-.025em}.content h3{margin:22px 0 8px}.content p,.content li{color:#c1d0e2}.content code{font-family:"Cascadia Code",Consolas,monospace;background:#081524;border:1px solid #19344f;border-radius:6px;padding:2px 6px;color:#9af3dd}.content pre{overflow:auto;background:#071321;border:1px solid #19344f;border-radius:12px;padding:17px;line-height:1.65}.content pre code{background:none;border:0;padding:0;color:#d5e7fa;white-space:pre}.endpoint{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-top:1px solid #19344f;padding:13px 0}.endpoint:first-of-type{border-top:0}.method{font:700 12px "Cascadia Code",monospace;color:#06141c;background:var(--accent);border-radius:6px;padding:5px 7px;text-align:center}.path{font-family:"Cascadia Code",monospace;color:#d7e8fa}.callout{border-left:3px solid var(--blue);background:rgba(103,167,255,.08);padding:12px 14px;border-radius:0 9px 9px 0;color:#bed1e7}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid #19344f;padding:11px 9px}th{color:#dceafa}td{color:#b9cbe0}footer{border-top:1px solid #19344f;padding:26px 0 38px;color:#7f94ac;font-size:13px}.footerline{display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.toc{position:static}.navlinks a:first-child{display:none}.hero{padding:44px 0 24px}.footerline{flex-direction:column}}
+    .models-meta{margin:12px 0;color:var(--muted);font-size:14px}.models-grid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.model-tag{font-family:"Cascadia Code",Consolas,monospace;background:#0a1d2d;border:1px solid #24506a;border-radius:999px;padding:4px 9px;color:#b8f6e7;font-size:12px}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/"><span class="logo">M</span>mochenke.cc</a><nav class="navlinks"><a href="/">首页</a><a href="/login">控制台</a><a href="/forgot-password">找回密码</a></nav></div></header>
+<main class="wrap">
+  <div class="hero"><div class="kicker">DEVELOPER DOCUMENTATION</div><h1>API 接入文档</h1><p>使用一个 mochenke.cc API Key，通过 OpenAI 兼容接口调用当前开放的模型。价格与可用性以控制台或接口返回为准。</p></div>
+  <div class="layout">
+    <aside class="toc"><strong>目录</strong><a href="#base">基础地址</a><a href="#auth">身份认证</a><a href="#models">模型列表</a><a href="#chat">Chat Completions</a><a href="#responses">Responses</a><a href="#errors">错误处理</a><a href="#security">安全建议</a></aside>
+    <div class="content">
+      <section id="base"><h2>基础地址</h2><p>所有 OpenAI 兼容接口使用以下 Base URL：</p><pre><code>https://mochenke.cc/v1</code></pre><div class="endpoint"><span class="method">GET</span><span class="path">/v1/models</span></div><div class="endpoint"><span class="method">POST</span><span class="path">/v1/chat/completions</span></div><div class="endpoint"><span class="method">POST</span><span class="path">/v1/responses</span></div></section>
+      <section id="auth"><h2>身份认证</h2><p>在请求头中使用 Bearer Token：</p><pre><code>Authorization: Bearer sk-your-api-key</code></pre><p>请在 mochenke.cc 用户控制台创建和管理 API Key。不要在前端代码或公开仓库中暴露密钥。</p></section>
+      <section id="models"><h2>模型列表</h2><p>模型列表会随平台开放状态变化，请以接口结果为准：</p><pre><code>curl https://mochenke.cc/v1/models \
+  -H "Authorization: Bearer sk-your-api-key"</code></pre><p id="models-status" class="models-meta">正在加载当前可用模型…</p><div id="models-list" class="models-grid" aria-live="polite"></div><p class="models-meta">列表来自中转站当前公开模型目录；具体可用性仍以 <code>/v1/models</code> 和实际调用结果为准。</p></section>
+      <section id="chat"><h2>Chat Completions</h2><p>Python 示例：</p><pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://mochenke.cc/v1",
+    api_key="sk-your-api-key"
+)
+
+response = client.chat.completions.create(
+    model="<span data-model-example>MODEL_ID</span>",
+    messages=[
+        {"role": "user", "content": "你好"}
+    ]
+)
+
+print(response.choices[0].message.content)</code></pre><p>流式调用只需设置 <code>stream=True</code>，然后遍历返回的 chunk。</p></section>
+      <section id="responses"><h2>Responses API</h2><p>mochenke.cc 同时支持 OpenAI Responses 接口：</p><pre><code>curl https://mochenke.cc/v1/responses \
+  -H "Authorization: Bearer sk-your-api-key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "<span data-model-example>MODEL_ID</span>",
+    "input": "用一句话介绍 mochenke.cc"
+  }'</code></pre></section>
+      <section id="errors"><h2>错误处理</h2><div class="tablewrap"><table><thead><tr><th>HTTP 状态</th><th>常见含义</th></tr></thead><tbody><tr><td>401</td><td>API Key 无效、被禁用或未正确传递</td></tr><tr><td>403</td><td>余额不足、分组权限不足或请求被策略拒绝</td></tr><tr><td>404</td><td>模型或接口不存在，或当前分组不支持</td></tr><tr><td>429</td><td>速率或并发达到限制</td></tr><tr><td>5xx</td><td>上游或网关暂时异常，请结合响应内容重试</td></tr></tbody></table></div></section>
+      <section id="security"><h2>安全建议</h2><ul><li>为每个应用创建独立 API Key。</li><li>不要把 Key 写入浏览器前端代码。</li><li>生产环境使用服务端环境变量或密钥管理服务。</li><li>发现密钥泄露时立即禁用并重新创建。</li><li>流式请求与普通请求都可能产生计费，重试前请避免重复提交高成本任务。</li></ul></section>
+      <div class="callout">平台正在完善公开注册、人机验证、销售价目和支付流程。正式开放前，价格以控制台公告为准；未发布价格前不会用于正式商业结算。</div>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap footerline"><span>© 2026 mochenke.cc</span><span><a href="/login">登录</a> · <a href="/forgot-password">找回密码</a></span></div></footer>
+<script>
+  async function loadAvailableModels() {
+    const status = document.getElementById('models-status');
+    const list = document.getElementById('models-list');
+    const examples = document.querySelectorAll('[data-model-example]');
+
+    try {
+      const response = await fetch('/api/v1/model-plaza', {
+        method: 'GET',
+        credentials: 'include',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        status.textContent = '登录后查看可用模型';
+        return;
+      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+      const payload = await response.json();
+      const groups = Array.isArray(payload?.data?.groups) ? payload.data.groups : [];
+      const modelNames = [];
+      const seen = new Set();
+
+      for (const group of groups) {
+        if (!Array.isArray(group?.models)) continue;
+        for (const model of group.models) {
+          const name = typeof model?.name === 'string' ? model.name.trim() : '';
+          if (!name || seen.has(name)) continue;
+          seen.add(name);
+          modelNames.push(name);
+        }
+      }
+
+      if (modelNames.length === 0) {
+        status.textContent = '当前未返回可用模型，请以 /v1/models 实际返回为准。';
+        return;
+      }
+
+      status.textContent = `当前实际可用模型共 ${modelNames.length} 个，以 /v1/models 实际返回为准。`;
+      for (const name of modelNames.slice().sort((a, b) => a.localeCompare(b, 'en'))) {
+        const tag = document.createElement('span');
+        tag.className = 'model-tag';
+        tag.textContent = name;
+        list.appendChild(tag);
+      }
+
+      for (const example of examples) {
+        example.textContent = modelNames[0];
+      }
+    } catch (error) {
+      status.textContent = '模型列表暂时无法获取，请以 /v1/models 实际返回为准。';
+      console.warn('Failed to load available models:', error);
+    }
+  }
+
+  loadAvailableModels();
+</script>
+</body>
+</html>

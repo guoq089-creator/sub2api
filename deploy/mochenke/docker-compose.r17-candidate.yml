@@ -1,0 +1,33 @@
+services:
+  sub2api-candidate:
+    extends:
+      file: /root/docker-compose.r16.yml
+      service: sub2api
+    image: mochenke/sub2api:0.2.27-mochenke-r17-safe-release
+    container_name: mochenke-r17-candidate
+    restart: "no"
+    depends_on: !override {}
+    ports: !override
+      - "127.0.0.1:18082:8080"
+    volumes: !override
+      - /root/mochenke-r17-deploy/candidate-data:/app/data:rw
+      - /root/mochenke-r17-deploy/runtime:/run/mochenke-release:rw
+    environment:
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: "8080"
+      LOG_OUTPUT_TO_FILE: "false"
+      LOG_OUTPUT_TO_STDOUT: "true"
+      MOCHENKE_INSTANCE_ROLE: "standby"
+      MOCHENKE_SKIP_MIGRATIONS: "true"
+      MOCHENKE_BACKGROUND_WORKERS: "false"
+      MOCHENKE_IN_APP_UPDATE: "false"
+      MOCHENKE_WORKER_PROMOTION_ENABLED: "true"
+      MOCHENKE_WORKER_PROMOTION_TOKEN: "${MOCHENKE_CANDIDATE_PROMOTION_TOKEN:?candidate promotion token is required}"
+      MOCHENKE_WORKER_PROMOTION_STATE_FILE: "/run/mochenke-release/workers-promoted"
+    networks: !override
+      - sub2api-network
+
+networks:
+  sub2api-network:
+    external: true
+    name: root_sub2api-network
